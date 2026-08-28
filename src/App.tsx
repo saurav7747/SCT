@@ -3,15 +3,16 @@ import Dashboard from './pages/Dashboard'
 import Tournaments from './pages/Tournaments'
 import Teams from './pages/Teams'
 import Fixtures from './pages/Fixtures'
+import MatchFixing from './pages/MatchFixing'
 import LiveMatches from './pages/LiveMatches'
 import Statistics from './pages/Statistics'
 import Settings from './pages/Settings'
 import BottomNav from './components/BottomNav'
 
 export default function App(){
-  const [route, setRoute] = React.useState<'dashboard'|'tournaments'|'teams'|'fixtures'|'live'|'stats'|'settings'>('dashboard')
+  const [route, setRoute] = React.useState<'dashboard'|'tournaments'|'teams'|'fixtures'|'matchfixing'|'live'|'stats'|'settings'>('dashboard')
 
-  const navigate = (r:'dashboard'|'tournaments'|'teams'|'fixtures'|'live'|'stats'|'settings')=> setRoute(r)
+  const navigate = (r:'dashboard'|'tournaments'|'teams'|'fixtures'|'matchfixing'|'live'|'stats'|'settings')=> setRoute(r)
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-primaryText">
@@ -24,6 +25,7 @@ export default function App(){
         {route === 'tournaments' && <Tournaments onNavigate={navigate as any} />}
         {route === 'teams' && <Teams onNavigate={navigate as any} />}
         {route === 'fixtures' && <Fixtures onNavigate={navigate as any} />}
+        {route === 'matchfixing' && <MatchFixing />}
         {route === 'live' && <LiveMatches onNavigate={navigate as any} />}
         {route === 'stats' && <Statistics onNavigate={navigate as any} />}
         {route === 'settings' && <Settings onNavigate={navigate as any} />}
