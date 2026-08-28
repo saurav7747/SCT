@@ -11,6 +11,8 @@ import BottomNav from './components/BottomNav'
 export default function App(){
   const [route, setRoute] = React.useState<'dashboard'|'tournaments'|'teams'|'fixtures'|'live'|'stats'|'settings'>('dashboard')
 
+  const navigate = (r:'dashboard'|'tournaments'|'teams'|'fixtures'|'live'|'stats'|'settings')=> setRoute(r)
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-primaryText">
       <header className="p-4 border-b border-slate-700">
@@ -18,13 +20,13 @@ export default function App(){
       </header>
 
       <main className="flex-1 p-4">
-        {route === 'dashboard' && <Dashboard />}
-        {route === 'tournaments' && <Tournaments />}
-        {route === 'teams' && <Teams />}
-        {route === 'fixtures' && <Fixtures />}
-        {route === 'live' && <LiveMatches />}
-        {route === 'stats' && <Statistics />}
-        {route === 'settings' && <Settings />}
+        {route === 'dashboard' && <Dashboard onNavigate={navigate as any} />}
+        {route === 'tournaments' && <Tournaments onNavigate={navigate as any} />}
+        {route === 'teams' && <Teams onNavigate={navigate as any} />}
+        {route === 'fixtures' && <Fixtures onNavigate={navigate as any} />}
+        {route === 'live' && <LiveMatches onNavigate={navigate as any} />}
+        {route === 'stats' && <Statistics onNavigate={navigate as any} />}
+        {route === 'settings' && <Settings onNavigate={navigate as any} />}
       </main>
 
       <BottomNav route={route} onChange={setRoute} />
