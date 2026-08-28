@@ -1,0 +1,33 @@
+import React from 'react'
+import Dashboard from './pages/Dashboard'
+import Tournaments from './pages/Tournaments'
+import Teams from './pages/Teams'
+import Fixtures from './pages/Fixtures'
+import LiveMatches from './pages/LiveMatches'
+import Statistics from './pages/Statistics'
+import Settings from './pages/Settings'
+import BottomNav from './components/BottomNav'
+
+export default function App(){
+  const [route, setRoute] = React.useState<'dashboard'|'tournaments'|'teams'|'fixtures'|'live'|'stats'|'settings'>('dashboard')
+
+  return (
+    <div className="min-h-screen flex flex-col bg-background text-primaryText">
+      <header className="p-4 border-b border-slate-700">
+        <h1 className="text-lg font-semibold">SCT SCORER</h1>
+      </header>
+
+      <main className="flex-1 p-4">
+        {route === 'dashboard' && <Dashboard />}
+        {route === 'tournaments' && <Tournaments />}
+        {route === 'teams' && <Teams />}
+        {route === 'fixtures' && <Fixtures />}
+        {route === 'live' && <LiveMatches />}
+        {route === 'stats' && <Statistics />}
+        {route === 'settings' && <Settings />}
+      </main>
+
+      <BottomNav route={route} onChange={setRoute} />
+    </div>
+  )
+}
